@@ -12,9 +12,78 @@ while (dice !== 6) {
 }
 console.log('6が出たので終了しました');
 
-drawuntilBtn = document.getElementById('draw-until-btn');
-drawLog = document.getElementById('draw-log');
 
-drawuntilBtn.addEventLister('click', () => {
+const omikujiList = ['大吉', '中吉', '小吉', '凶'];
+const drawuntilBtn = document.getElementById('draw-until-btn');
+const drawLog = document.getElementById('draw-log');
 
+drawuntilBtn.addEventListener('click', () => {
+    let count = 0;
+    let result = 1;
+    let logHtml = '';
+    while (result !== 0) {
+        count++;
+        result = Math.floor(Math.random() * omikujiList.length);
+        logHtml += `${count}回目:${omikujiList[result]}<br>`;
+    }
+    logHtml += `<strong>見事、${count}回目で大吉が出ました.</strong>`;
+    drawLog.innerHTML = logHtml;
+});
+
+
+const quoteText = document.getElementById('quote-text');
+const quoteAuthor = document.getElementById('quote-author');
+const quoteBtn = document.getElementById('quote-btn')
+
+// 名言リスト
+const quotes = [
+    'シンプルであることは、複雑であることよりもむずかしい。',
+    '失敗したことがない人間というのは、新しいことに挑戦したことがない人間だ。',
+    '今日できることを明日に延ばすな。',
+    '情熱を持て。さもなければ、どんな簡単な仕事もやり遂げられない。'
+];
+// 発言者リスト
+const authors = [
+    'スティーブ・ジョブズ',
+    'アルベルト・アインシュタイン',
+    'ベンジャミン・フランクリン',
+    'ラルフ・ウォルド・エマーソン'
+];
+
+let lastIndex = -1;
+quoteBtn.addEventListener('click', () => {
+    let newIndex = Math.floor(Math.random() * quotes.length);
+    while (newIndex === lastIndex) {
+        (newIndex = Math.floor(Math.random() * quotes.length));
+    }
+    quoteText.textContent = `"${quotes[newIndex]}"`;
+    quoteAuthor.textContent = `- ${authors[newIndex]}`;
+    lastIndex = newIndex;
+});
+
+
+const fruits = ['りんご', 'ばなな', 'みかん'];
+const removed = fruits.splice(1, 1);
+console.log(fruits);
+console.log(removed);
+
+
+// 候補者の配列
+const members = ['佐藤さん', '鈴木さん', '高橋さん', '田中さん'];
+const presenterResult = document.getElementById('presenter-result');
+const remainingCount = document.getElementById('remaining-count');
+const presenterBtn = document.getElementById('presenter-btn');
+
+remainingCount.textContent = `残りの候補:${members.length}`;
+presenterBtn.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * members.length);
+    const picked = members.splice(randomIndex, 1)[0];
+    presenterResult.textContent = picked;
+
+    if (members.length > 0) {
+        remainingCount.textContent = `残りの候補:${members.length}`;
+    } else {
+        presenterBtn.setAttribute('disabled', 'true');
+        remainingCount.textContent = '全員の発表順が決まりました。お疲れ様でした。';
+    }
 });
