@@ -25,6 +25,24 @@ const locations = [
     'スイス / ベルナー・オーバーラント'
 ];
 
-while () {
+let lastIndex = -1;
 
+function changeHero() {
+    const candidates = [0, 1, 2, 3];
+
+    if (lastIndex !== -1) {
+        candidates.splice(candidates.indexOf(lastIndex), 1);
+    }
+
+    const randomPosition = Math.floor(Math.random() * candidates.length);
+    const randomIndex = candidates[randomPosition];
+
+    heroHeader.style.backgroundImage = `url("${imageUrls[randomIndex]}")`;
+    heroTitle.textContent = titles[randomIndex];
+    heroLocation.textContent = locations[randomIndex];
+
+    lastIndex = randomIndex;
 }
+
+changebgBtn.addEventListener('click', changeHero);
+changeHero();
