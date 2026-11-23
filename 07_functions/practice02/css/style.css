@@ -29,19 +29,18 @@ body {
 
 .demo-box h2 {
     margin-top: 0;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     font-size: 1.25rem;
 }
 
-.btn-group {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
+.sub-text {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
 }
 
 .action-btn {
-    padding: 10px 20px;
+    padding: 10px 24px;
     background-color: #4299e1;
     color: #ffffff;
     border: none;
@@ -56,69 +55,145 @@ body {
 
 .sub-btn {
     padding: 10px 20px;
-    background-color: #e2e8f0;
+    background-color: #edf2f7;
     color: #2d3748;
-    border: none;
+    border: 1px solid #cbd5e0;
     border-radius: 4px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    font-weight: bold;
     cursor: pointer;
 }
 
 .sub-btn:hover {
-    background-color: #cbd5e0;
+    background-color: #e2e8f0;
 }
 
-/* 演習1：ショッピングカート表示 */
-.cart-box {
-    padding: 16px;
-    background-color: #edf2f7;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 1.1rem;
+/* 演習1：モーダルウィンドウ */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 100;
+}
+
+.modal-container.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-window {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
     margin-bottom: 16px;
 }
 
-.cart-box.has-item {
-    background-color: #ebf8ff;
-    color: #2b6cb0;
+.modal-header h3 {
+    margin: 0;
 }
 
-/* 演習2：通知バナー */
-.alert-banner {
-    padding: 16px;
-    background-color: #edf2f7;
-    border-left: 5px solid #a0aec0;
-    border-radius: 4px;
-    font-weight: bold;
+.close-icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #718096;
+}
+
+.modal-body {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.modal-footer {
+    text-align: right;
+}
+
+/* 演習2：スポットガイド */
+.spot-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
     margin-bottom: 16px;
     text-align: left;
 }
 
-.alert-banner.is-success {
-    background-color: #f0fff4;
-    border-left-color: #38a169;
-    color: #276749;
+.spot-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
 }
 
-.alert-banner.is-warning {
-    background-color: #fffff0;
-    border-left-color: #d69e2e;
-    color: #975a16;
+.spot-info {
+    padding: 16px;
 }
 
-.alert-banner.is-error {
-    background-color: #fff5f5;
-    border-left-color: #e53e3e;
-    color: #9b2c2c;
+.spot-info h3 {
+    margin: 0 0 8px;
+    color: #2b6cb0;
 }
 
-/* 演習3：計算結果表示 */
-.result-display {
-    font-size: 1.5rem;
+.spot-info p {
+    margin: 0;
+    color: #4a5568;
+    line-height: 1.5;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.number-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.spot-btn {
+    padding: 8px 16px;
+    background-color: #edf2f7;
+    border: 2px solid transparent;
+    border-radius: 4px;
     font-weight: bold;
-    padding: 20px;
+    cursor: pointer;
+}
+
+.spot-btn.is-active {
     background-color: #ebf8ff;
-    border-radius: 8px;
-    margin-bottom: 16px;
+    border-color: #3182ce;
     color: #2b6cb0;
 }
