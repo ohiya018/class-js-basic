@@ -26,3 +26,9 @@ showGreet();
 - function 宣言には「定義より上の行でも呼び出せてしまう（巻き上げ／ホイスティング）」という特殊な性質がありますが、アロー関数は変数と同じく 「定義した行より下でしか呼び出せない」 ため、上から下へ順番に読む自然なコードになります。
 3. イベントリスナーと形が同じ
 - btn.addEventListener('click', () => { ... }) の () => { ... } は、実はアロー関数そのものです。書き方を統一できるため迷いません。
+
+clearCartBtn.addEventListener('click', () => {
+    clearCart();
+});
+
+clearCartBtn.addEventListener('click', clearCart);
