@@ -93,3 +93,15 @@ addItemBtn.addEventListener('click', () => {
 // ==================================================
 // 【課題5】サイズ選択の排他制御（単元5：querySelectorAll）
 // ==================================================
+const sizeBtn = document.querySelectorAll('.size-btn');
+const sizeResulet = document.getElementById('size-result');
+
+for (i = 0; i < sizeBtn.length; i++) {
+    sizeBtn[i].addEventListener('click', () => {
+        for (j = 0; j < sizeBtn.length; j++) {
+            sizeBtn[j].classList.remove('is-active');
+        }
+        sizeBtn[i].classList.add('is-active');
+        sizeResulet.textContent = '選択中のサイズ：' + sizeBtn[i].textContent;
+    });
+}
