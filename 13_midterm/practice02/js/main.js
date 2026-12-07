@@ -74,7 +74,24 @@ gachaBtn.addEventListener('click', () => {
 // 【課題9】セール割引シミュレーター（単元7：引数とreturn）
 // ==================================================
 
+const discountResult = document.getElementById('discount-result');
+const itemABtn = document.getElementById('item-a-btn');
+const itemBBtn = document.getElementById('item-b-btn');
 
+const calcDiscountPrice = (price, rate) => {
+    const taxed = Math.floor(price * (100 - rate) / 100);
+    return taxed;
+};
+
+itemABtn.addEventListener('click', () => {
+    const total = calcDiscountPrice(10000, 20);
+    discountResult.textContent = `割引後価格：${total}円`;
+});
+
+itemBBtn.addEventListener('click', () => {
+    const total = calcDiscountPrice(15000, 30);
+    discountResult.textContent = `割引後価格：${total}円`;
+});
 // ==================================================
 // 【課題10】映画チケット料金シミュレーター（単元7：総合）
 // ==================================================
