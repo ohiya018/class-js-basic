@@ -19,6 +19,26 @@ lunchBtn.addEventListener('click', () => {
 // 【課題7】連続重複なしのテーマカラー切替（単元6：while文）
 // ==================================================
 
+const themeBox = document.getElementById('theme-box');
+const themeName = document.getElementById('theme-name');
+const themeBtn = document.getElementById('theme-btn');
+
+const themeClasses = ['theme-blue', 'theme-green', 'theme-pink', 'theme-dark'];
+const themeLabels = ['オーシャンブルー', 'フォレストグリーン', 'サクラピンク', 'ナイトダーク'];
+
+let lastThemeIndex = -1;
+
+themeBtn.addEventListener('click', () => {
+    let newIndex = Math.floor(Math.random() * themeClasses.length);
+
+    while (newIndex === lastThemeIndex) {
+        newIndex = Math.floor(Math.random() * themeClasses.length);
+    }
+    themeBox.classList.remove(`${themeClasses[lastThemeIndex]}`);
+    themeBox.classList.add(`${themeClasses[newIndex]}`);
+    themeName.textContent = `現在のテーマ：${themeLabels[newIndex]}`;
+    lastThemeIndex = newIndex;
+});
 
 // ==================================================
 // 【課題8】二度と当たらない景品ガチャ（単元6：splice）
