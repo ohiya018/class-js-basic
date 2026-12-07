@@ -58,10 +58,15 @@ const prizes = [
 gachaBtn.addEventListener('click', () => {
     if (prizes.length > 0) {
         const randomIndex = Math.floor(Math.random() * prizes.length);
+        const picked = prizes.splice(randomIndex, 1)[0];
+        gachaResult.textContent = picked;
 
-    } else if (prizes.length == 0) {
-        gachaRemaining.textContent = 'すべての景品が終了しました';
-        gachaBtn.getAttribute('disabled');
+        if (prizes.length > 0) {
+            gachaRemaining.textContent = `残りの景品：${prizes.length}個`;
+        } else {
+            gachaRemaining.textContent = 'すべての景品が終了しました';
+            gachaBtn.setAttribute('disabled', 'true');
+        }
     }
 });
 
