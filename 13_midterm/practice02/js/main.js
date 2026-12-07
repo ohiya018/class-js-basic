@@ -92,6 +92,23 @@ itemBBtn.addEventListener('click', () => {
     const total = calcDiscountPrice(15000, 30);
     discountResult.textContent = `割引後価格：${total}円`;
 });
+
 // ==================================================
 // 【課題10】映画チケット料金シミュレーター（単元7：総合）
 // ==================================================
+
+const ticketTypeBtn = document.querySelectorAll('.ticket-type-btn');
+const lateShowBtn = document.getElementById('late-show-btn');
+const ticketMinus = document.getElementById('ticket-minus');
+const ticketPlus = document.getElementById('ticket-plus');
+const ticketsCount = document.getElementById('ticket-count');
+const ticketTotal = document.getElementById('ticket-total');
+
+const prices = ['1800', '1500', '1000'];
+let ticketIndex = 0;
+let ticketCount = 1;
+let isLateShow = false;
+
+calcTicketPrice = () => {
+
+};
