@@ -32,28 +32,69 @@ body {
     font-size: 1.2rem;
 }
 
-/* 演習1：メモカード */
-.memo-list {
+/* 演習1：文字サイズ変更 */
+.font-switcher {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.memo-card {
-    padding: 16px;
-    border: 2px solid #e2e8f0;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px;
+    background-color: #edf2f7;
     border-radius: 6px;
-    background-color: #f7fafc;
-    transition: border-color 0.2s, background-color 0.2s;
 }
 
-.memo-card.is-active {
+.font-btn {
+    padding: 8px 20px;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e0;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.font-btn.is-active {
+    background-color: #3182ce;
     border-color: #3182ce;
-    background-color: #ebf8ff;
+    color: #ffffff;
 }
 
-.memo-btn {
-    padding: 8px 16px;
+.preview-text {
+    padding: 16px;
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.preview-text.size-small {
+    font-size: 0.85rem;
+}
+
+.preview-text.size-medium {
+    font-size: 1.05rem;
+}
+
+.preview-text.size-large {
+    font-size: 1.35rem;
+}
+
+/* 演習2：タスクリスト */
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.text-input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.action-btn {
+    padding: 10px 20px;
     background-color: #4299e1;
     color: #ffffff;
     border: none;
@@ -62,66 +103,45 @@ body {
     cursor: pointer;
 }
 
-.memo-detail {
-    display: none;
-    margin: 12px 0 0;
-    color: #4a5568;
-}
-
-.memo-detail.is-visible {
-    display: block;
-}
-
-/* 演習2：FAQアコーディオン */
-.faq-list {
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
-.faq-item {
-    border: 1px solid #cbd5e0;
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-.faq-question {
-    width: 100%;
-    padding: 14px 16px;
-    background-color: #edf2f7;
-    border: none;
+.task-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #2d3748;
-    cursor: pointer;
-    text-align: left;
+    padding: 12px 16px;
+    background-color: #edf2f7;
+    border-radius: 6px;
 }
 
-.faq-question:hover {
-    background-color: #e2e8f0;
+.task-item.is-done {
+    background-color: #f0fff4;
+    opacity: 0.7;
 }
 
-.faq-answer {
-    display: none;
-    padding: 14px 16px;
+.task-item.is-done .task-title {
+    text-decoration: line-through;
+    color: #718096;
+}
+
+.done-btn {
+    padding: 6px 14px;
     background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.faq-answer p {
-    margin: 0;
-    line-height: 1.6;
-}
-
-/* 親の .faq-item に .is-open が付いたときだけ中身を表示 */
-.faq-item.is-open .faq-answer {
-    display: block;
-}
-
-.faq-item.is-open .faq-question {
-    background-color: #ebf8ff;
-    color: #2b6cb0;
+.task-item.is-done .done-btn {
+    background-color: #38a169;
+    border-color: #38a169;
+    color: #ffffff;
 }

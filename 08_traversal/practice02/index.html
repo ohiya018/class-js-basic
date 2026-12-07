@@ -3,63 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>08_DOMトラバーサル</title>
+    <title>08_イベント委譲</title>
     <link rel="stylesheet" href="css/style.css">
     <script defer src="js/main.js"></script>
 </head>
 <body>
     <div class="container">
-        <h1>DOMトラバーサル（要素の相対指定）</h1>
+        <h1>イベントバブリングとイベント委譲</h1>
 
-        <!-- 演習1：親要素と隣の要素を辿る練習 -->
+        <!-- 演習1：文字サイズ変更（イベント委譲 × closest） -->
         <section class="demo-box">
-            <h2>カード内の要素操作（parentElement / nextElementSibling）</h2>
-            <div class="memo-list">
-                <div class="memo-card">
-                    <button type="button" class="memo-btn">お知らせ 1 を切り替える</button>
-                    <p class="memo-detail">1つ目のお知らせの詳細テキストです。</p>
-                </div>
-                <div class="memo-card">
-                    <button type="button" class="memo-btn">お知らせ 2 を切り替える</button>
-                    <p class="memo-detail">2つ目のお知らせの詳細テキストです。</p>
-                </div>
+            <h2>文字サイズ変更（親要素1箇所で一括監視）</h2>
+            <div id="font-switcher" class="font-switcher">
+                <button type="button" class="font-btn is-active" data-size="size-small"><span>小</span></button>
+                <button type="button" class="font-btn" data-size="size-medium"><span>標準</span></button>
+                <button type="button" class="font-btn" data-size="size-large"><span>大</span></button>
             </div>
+            <p id="preview-text" class="preview-text size-small">
+                この文章の文字サイズが、上のボタンに合わせてリアルタイムに切り替わります。
+            </p>
         </section>
 
-        <!-- 演習2：複数配置のFAQアコーディオン -->
+        <!-- 演習2：動的追加要素にも対応できるタスクリスト（イベント委譲の真価） -->
         <section class="demo-box">
-            <h2>よくある質問（FAQアコーディオン）</h2>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q. 営業時間は何時から何時までですか？</span>
-                        <span class="faq-icon">＋</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A. 平日の 10:00 〜 19:00 まで営業しております（土日祝日は定休です）。</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q. 駐車場は利用できますか？</span>
-                        <span class="faq-icon">＋</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A. 店舗の裏手に専用駐車場を5台分ご用意しております。無料でご利用いただけます。</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q. 支払い方法は何に対応していますか？</span>
-                        <span class="faq-icon">＋</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A. 現金のほか、各種クレジットカードおよび電子マネー決済に対応しております。</p>
-                    </div>
-                </div>
+            <h2>タスクリスト（後から追加された要素の操作）</h2>
+            <div class="input-row">
+                <input type="text" id="task-input" class="text-input" placeholder="新しいタスクを入力">
+                <button type="button" id="add-task-btn" class="action-btn">追加</button>
             </div>
+            <ul id="task-list" class="task-list">
+                <li class="task-item">
+                    <span class="task-title">HTMLとCSSの復習をする</span>
+                    <button type="button" class="done-btn">完了</button>
+                </li>
+                <li class="task-item">
+                    <span class="task-title">DOMトラバーサルを試す</span>
+                    <button type="button" class="done-btn">完了</button>
+                </li>
+            </ul>
         </section>
     </div>
 </body>
