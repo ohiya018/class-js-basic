@@ -101,14 +101,65 @@ const ticketTypeBtn = document.querySelectorAll('.ticket-type-btn');
 const lateShowBtn = document.getElementById('late-show-btn');
 const ticketMinus = document.getElementById('ticket-minus');
 const ticketPlus = document.getElementById('ticket-plus');
-const ticketsCount = document.getElementById('ticket-count');
-const ticketTotal = document.getElementById('ticket-total');
+const ticketCountEl = document.getElementById('ticket-count');
+const ticketTotalEl = document.getElementById('ticket-total');
 
 const prices = ['1800', '1500', '1000'];
 let ticketIndex = 0;
 let ticketCount = 1;
 let isLateShow = false;
 
-calcTicketPrice = () => {
-
+const calcTicketPrice = (unitPrice, count, lateFlag) => {
+    let total = unitPrice * count;
+    if (lateFlag) {
+        total = Math.floor(total * 0.8);
+    }
+    return total;
 };
+
+const updateTicketView = () => {
+    for (let i = 0; i < ticketTypeBtn.length; i++) {
+        ticketTypeBtn[i].classList.remove('is-active');
+    }
+    ticketTypeBtn[ticketIndex].classList.add('is-active');
+
+    ticketCountEl.textContent = ticketCount;
+    const finalTotal = calcTicketPrice(prices[ticketIndex], ticketCount, isLateShow);
+    ticketTotalEl.textContent = `合計:${finalTotal}円`;
+};
+
+updateTicketView();
+
+for (let i = 0; i < ticketTypeBtn.length; i++) {
+    ticketTypeBtn[i].addEventListener('click', () => {
+        ticketIndex = i;
+        updateTicketView();
+    });
+}
+
+lateShowBtn.addEventListener('click', () => {
+    isLateShow = !isLateShow;
+    lateShowBtn.classList.toggle('is-on');
+
+    if (isLateShow) {
+        lateShowBtn.textContent = 'レイトショー割引（20%OFF）：ON';
+    } else {
+        lateShowBtn.textContent = 'レイトショー割引（20%OFF）：OFF';
+    }
+
+    updateTicketView();
+});
+
+ticketPlus.addEventListener('click', () => {
+    if (ticketCount < 6) {
+        ticketCount++;
+        updateTicketView();
+    }
+});
+
+ticketMinus.addEventListener('click', () => {
+    if (ticketCount > 1) {
+        ticketCount--;
+        updateTicketView();
+    }
+});
