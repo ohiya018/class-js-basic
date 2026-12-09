@@ -5,9 +5,7 @@
 01.console.log<br>
 コンソール画面にデータやメッセージを出力する命令<br>
 例:console.log('js!, 123, あいうえお')
-<br>
----
-<br>
+
 console.warn('warn');
 注意、警告メッセージ
 console.error('error');
