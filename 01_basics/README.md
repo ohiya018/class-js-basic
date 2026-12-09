@@ -49,23 +49,24 @@ name = 'imaizumi';
 ```
 使い分け  
 const→値が変わらないもの(基本これ)、let→後から中身を上書き・変更するもの
----
-演算子.
+
+演算子
+```js
 console.log(6 + 9); //加法.
 console.log(10 - 15); //減法.
 console.log(3 * 7); //乗法.
 console.log(10 / 5); //除法.
 console.log(7 % 3); //剰余.
 console.log(3 ** 2); //累乗.
-自己代入演算子.
-x = 2;<br>
-x += 100;<br>
-console.log(x);<br>
-//インクリメント.
-x++;<br>
-console.log(x);<br>
-<br>
-// デクリメント.
-x--;<br>
-console.log(x);<br>
----
+```
+
+自己代入演算子
+```js
+x = 2;
+x += 100;
+console.log(x);
+x++; //インクリメント
+console.log(x);
+x--; // デクリメント
+console.log(x);
+```
