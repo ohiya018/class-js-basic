@@ -18,8 +18,8 @@ console.error('error');
 エラーメッセージ
 
 console.table(['apple', 'banana']);
-テーブル形式で出力<br>
-↓みたいな感じにコンソールに表示<br>
+テーブル形式で出力
+↓みたいな感じにコンソールに表示
 index   value.
 0       'apple'.
 1       'banana'.
