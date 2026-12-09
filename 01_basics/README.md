@@ -13,10 +13,8 @@
 <br>
 console.warn('warn');
 注意、警告メッセージ
-
 console.error('error');
 エラーメッセージ
-
 console.table(['apple', 'banana']);
 テーブル形式で出力
 ↓みたいな感じにコンソールに表示
