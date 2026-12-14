@@ -1,10 +1,16 @@
 //setTimeout()
 const copyBtn = document.getElementById('copy-btn');
+let copyTimerId = null;
 
 copyBtn.addEventListener('click', () => {
-    setTimeout(() => {
+    if (copyTimerId !== null) {
+        clearTimeout(copyTimerId);
+    }
+
+    copyTimerId = setTimeout(() => {
         copyBtn.textContent = 'URLをコピー';
         copyBtn.classList.remove('is-copied');
+        copyTimerId = null;
     }, 2000);
 
     copyBtn.textContent = 'コピーしました';
@@ -23,3 +29,12 @@ counterStartBtn.addEventListener('click', () => {
         counterDisplay.textContent = `現在のカウント：${count}`;
     }, 1000);
 });
+
+
+//clearTimeout / clearInterval
+const timerId = setInterval(() => {
+    console.log('実行');
+}, 1000);
+
+console.log(timerId);
+clearInterval(timerId);
