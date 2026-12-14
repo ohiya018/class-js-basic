@@ -1,3 +1,4 @@
+//setTimeout()
 const copyBtn = document.getElementById('copy-btn');
 
 copyBtn.addEventListener('click', () => {
@@ -11,6 +12,7 @@ copyBtn.addEventListener('click', () => {
 });
 
 
+//setInterval()
 const counterDisplay = document.getElementById('counter-display');
 const counterStartBtn = document.getElementById('counter-start-btn');
 let count = 0;
